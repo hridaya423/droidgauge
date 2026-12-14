@@ -1,0 +1,15 @@
+{
+  "name": "droidgauge",
+  "version": "0.1.0",
+  "description": "Factory Droid usage limits (Standard and Droid Core) as a T3 Code HTTP quota source",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "os": ["darwin"],
+  "keywords": ["factory", "droid", "t3code", "usage-limits", "quota"],
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}
