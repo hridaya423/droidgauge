@@ -16,8 +16,9 @@
 [T3 Code](https://github.com/pingdotgg/t3code) runs Factory Droid through the ACP Registry, but Droid does not report its plan limits over ACP. droidgauge reads the same numbers that Droid's `/limits` command shows: the 5-hour, weekly, and monthly windows for Standard usage and for Droid Core. It serves them to T3 Code as an HTTP quota source.
 
 ```console
-$ curl -s http://127.0.0.1:47615/quota
-{"version":1,"accounts":[{"id":"droid-standard","label":"Droid Standard","providerInstanceId":"acpRegistry_factory_droid","windows":[{"id":"five-hour","kind":"session","label":"5-hour","usedPercent":0,"windowDurationMins":300},{"id":"weekly","kind":"weekly","label":"Weekly","usedPercent":9,"resetsAt":"2026-12-18T18:44:37.002Z","windowDurationMins":10080},…]},{"id":"droid-core","label":"Droid Core",…}]}
+$ curl -s http://127.0.0.1:47615/quota | jq -c '.accounts[] | {label, windows: [.windows[] | {label, usedPercent, resetsAt}]}'
+{"label":"Droid Standard","windows":[{"label":"5-hour","usedPercent":0,"resetsAt":null},{"label":"Weekly","usedPercent":9,"resetsAt":"2026-12-18T18:44:37.002Z"},{"label":"Monthly","usedPercent":21,"resetsAt":"2027-01-02T20:49:21.337Z"}]}
+{"label":"Droid Core","windows":[{"label":"5-hour","usedPercent":0,"resetsAt":null},{"label":"Weekly","usedPercent":0,"resetsAt":null},{"label":"Monthly","usedPercent":0,"resetsAt":null}]}
 ```
 
 ## Install
