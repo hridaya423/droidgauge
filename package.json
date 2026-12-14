@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=20.11" },
   "os": ["darwin"],
   "keywords": ["factory", "droid", "t3code", "usage-limits", "quota"],
   "scripts": {

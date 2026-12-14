@@ -12,7 +12,7 @@ if [ "$(uname)" != "Darwin" ]; then
   exit 1
 fi
 if [ -z "$NODE" ]; then
-  echo "Install Node.js 18 or later, then run this script again." >&2
+  echo "Install Node.js 20.11 or later, then run this script again." >&2
   exit 1
 fi
 NODE="$(cd "$(dirname "$NODE")" && pwd -P)/$(basename "$NODE")"
@@ -41,4 +41,5 @@ EOF
 
 launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
 launchctl bootstrap "gui/$(id -u)" "$PLIST"
+"$NODE" "$DIR/hooks/register.mjs" install
 echo "droidgauge is running at http://127.0.0.1:$PORT/quota"
